@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(if [ -n \"$GITHUB_TOKEN\" ])",
+      "Bash(then echo \"已配置\")",
+      "Bash(else echo \"未配置\")",
+      "Bash(fi)",
+      "Bash(export GITHUB_TOKEN=\"YOUR_TOKEN_HERE\")",
+      "Bash(.specify/scripts/bash/create-new-feature.sh --json --number 1 --short-name \"python-socket-demo\" \"基于Python实现的Socket前后端分离架构demo\")",
+      "Bash(python -m pytest tests/unit/ -v)",
+      "Bash(timeout 10 python docs/examples/basic_echo.py)",
+      "Bash(python docs/examples/basic_echo.py)",
+      "Bash(pytest -v)",
+      "Bash(git checkout main)",
+      "Bash(git push -f https://kongshan001:$GITHUB_TOKEN@github.com/kongshan001/python-socket-demo.git main)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
